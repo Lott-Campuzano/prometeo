@@ -1,11 +1,4 @@
 ---
-/**
- * Cabecera fija.
- *
- * «Líneas de ayuda» es un enlace real a `/ayuda`: si JavaScript está
- * desactivado, funciona igual. En la página principal, el script intercepta
- * el clic y abre el diálogo con los mismos datos.
- */
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -14,7 +7,12 @@ const { current = 'inicio' } = Astro.props;
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Prometeo, volver al inicio">Prometeo</a>
+    <a class="brand" href="/" aria-label="Prometeo, volver al inicio">
+      <span class="brand-emblem" aria-hidden="true">
+        <Icon name="torch" size={22} />
+      </span>
+      <span class="brand-name">Prometeo</span>
+    </a>
 
     <nav class="nav" aria-label="Principal">
       <a

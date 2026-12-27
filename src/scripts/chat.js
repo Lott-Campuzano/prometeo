@@ -446,3 +446,87 @@ function initCrisisDialog() {
 
 initChat();
 initCrisisDialog();
+
+
+// ---------------------------------------------------------------------------
+// Micro-interacciones de calma (100% cliente, sin tocar la API)
+// ---------------------------------------------------------------------------
+function initSanctuaryTools() {
+  const streakEl = document.getElementById('pause-streak');
+  const todayKey = 'prometeo:pauses:' + new Date().toISOString().slice(0, 10);
+
+  function readPauses() {
+    try { return Math.max(0, parseInt(localStorage.getItem(todayKey) || '0', 10) || 0); }
+    catch { return 0; }
+  }
+  function paintPauses() {
+    if (!streakEl) return;
+    const n = readPauses();
+    streakEl.textContent = n === 1 ? '1 pausa hoy' : `${n} pausas hoy`;
+  }
+  function addPause() {
+    try { localStorage.setItem(todayKey, String(readPauses() + 1)); } catch {}
+    paintPauses();
+  }
+  paintPauses();
+
+  // Check-in emocional
+  const pills = document.querySelectorAll('.mood-pill');
+  const input = document.getElementById('user-input');
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.toggle('is-selected', p === pill));
+      const prompt = pill.getAttribute('data-prompt') || '';
+      if (input && prompt) {
+        input.value = prompt;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      }
+    });
+  });
+
+  // Pausa de respiración guiada 4-4-6
+  const btn = document.getElementById('breath-toggle');
+  const orb = document.getElementById('breath-orb');
+  const status = document.getElementById('breath-status');
+  let active = false;
+  let stepTimer = null;
+  const phases = [
+    { cls: 'is-inhale', text: 'Inhala despacio… (4 s)', ms: 4000 },
+    { cls: 'is-hold',   text: 'Sostén suavemente… (4 s)', ms: 4000 },
+    { cls: 'is-exhale', text: 'Exhala sin prisa… (6 s)', ms: 6000 },
+  ];
+
+  function stopBreath() {
+    active = false;
+    clearTimeout(stepTimer);
+    if (btn) { btn.textContent = 'Iniciar pausa'; btn.setAttribute('aria-pressed', 'false'); }
+    if (orb) orb.className = 'breath-orb';
+    if (status) status.textContent = '4 s inhalar · 4 s sostener · 6 s exhalar';
+  }
+
+  function runPhase(i) {
+    if (!active) return;
+    const ph = phases[i % phases.length];
+    if (orb) orb.className = `breath-orb ${ph.cls}`;
+    if (status) status.textContent = ph.text;
+    stepTimer = setTimeout(() => {
+      if (i > 0 && (i + 1) % phases.length === 0) addPause();
+      runPhase(i + 1);
+    }, ph.ms);
+  }
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      if (active) stopBreath();
+      else {
+        active = true;
+        btn.textContent = 'Detener';
+        btn.setAttribute('aria-pressed', 'true');
+        runPhase(0);
+      }
+    });
+  }
+}
+
+initSanctuaryTools();

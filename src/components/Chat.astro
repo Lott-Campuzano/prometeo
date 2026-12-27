@@ -30,10 +30,48 @@ const idleMinutes = Math.round(CHAT.inactivityMs / 60_000);
       aria-label="Mensajes de la conversación"
     >
       <div class="empty" data-empty-state>
+        <div class="sanctuary-badge" aria-hidden="true">
+          <Icon name="torch" size={38} />
+        </div>
         <h2 class="empty-title"><em>Prometeo</em></h2>
         <p class="empty-text">
-          Estoy aquí para escucharte y no te preocupes, olvidaré todo en {idleMinutes} minutos o cuando cierres.
+          Un rincón cálido para respirar, ordenar ideas y hablar sin prisa. Olvidaré todo en {idleMinutes} minutos o cuando cierres.
         </p>
+
+        <div class="checkin-card" aria-label="¿Cómo te sientes hoy?">
+          <div class="checkin-head">
+            <span class="checkin-label">Check-in rápido</span>
+            <span class="pause-streak" id="pause-streak" aria-live="polite">0 pausas hoy</span>
+          </div>
+          <div class="mood-pills" role="group" aria-label="Elige tu estado de ánimo">
+            <button type="button" class="mood-pill" data-mood="Tranquilo" data-prompt="Hoy me siento tranquilo y quiero ordenar unas ideas para mantener esta calma.">
+              <span class="mood-dot mood-dot--calm" aria-hidden="true"></span>Tranquilo
+            </button>
+            <button type="button" class="mood-pill" data-mood="Cansado" data-prompt="Me siento muy cansado hoy y me cuesta arrancar. ¿Me ayudas a dar un paso pequeño?">
+              <span class="mood-dot mood-dot--tired" aria-hidden="true"></span>Cansado
+            </button>
+            <button type="button" class="mood-pill" data-mood="Ansioso" data-prompt="Tengo la mente acelerada y algo ansiosa. ¿Podemos ir paso a paso?">
+              <span class="mood-dot mood-dot--anxious" aria-hidden="true"></span>Ansioso
+            </button>
+            <button type="button" class="mood-pill" data-mood="Abrumado" data-prompt="Hoy siento muchas cosas encima y estoy abrumado. Solo necesito desahogarme un momento.">
+              <span class="mood-dot mood-dot--heavy" aria-hidden="true"></span>Abrumado
+            </button>
+            <button type="button" class="mood-pill" data-mood="Solo" data-prompt="Hoy me siento un poco solo y me vendría bien conversar un rato.">
+              <span class="mood-dot mood-dot--alone" aria-hidden="true"></span>Solo
+            </button>
+          </div>
+        </div>
+
+        <div class="breath-widget" id="breath-widget">
+          <div class="breath-copy">
+            <strong>Pausa de respiración guiada</strong>
+            <span id="breath-status">4 s inhalar · 4 s sostener · 6 s exhalar</span>
+          </div>
+          <div class="breath-controls">
+            <span class="breath-orb" id="breath-orb" aria-hidden="true"></span>
+            <button type="button" class="btn-breath" id="breath-toggle" aria-pressed="false">Iniciar pausa</button>
+          </div>
+        </div>
 
         <div class="chips" role="group" aria-label="Ideas para empezar">
           {
@@ -56,11 +94,6 @@ const idleMinutes = Math.round(CHAT.inactivityMs / 60_000);
       </noscript>
     </div>
 
-    <!--
-      `method="post"` es una red de seguridad: si JavaScript está desactivado,
-      el navegador no pone el mensaje en la URL (ni en el historial ni en los
-      logs del servidor). El script siempre cancela el envío y usa fetch.
-    -->
     <form id="chat-form" class="composer" method="post" autocomplete="off" novalidate>
       <label class="sr-only" for="user-input">Habla con Prometeo</label>
 
@@ -71,7 +104,7 @@ const idleMinutes = Math.round(CHAT.inactivityMs / 60_000);
           name="message"
           rows="1"
           maxlength={CHAT.maxChars}
-          placeholder="Habla con Prometeo"
+          placeholder="Cuéntame cómo va tu día…"
           aria-describedby="chat-privacy"
           required
           autocomplete="off"
