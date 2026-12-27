@@ -1,3 +1,5 @@
+<p align="center"><img src="public/favicon.svg" width="88" height="88" alt="Prometeo" /></p>
+
 # Prometeo
 
 [English](#english) · [Español](#español) · [Live Site](https://prometeo-aid.vercel.app/)

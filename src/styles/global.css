@@ -1608,3 +1608,225 @@ body.dialog-open {
     box-shadow: 0 0 0 0.3rem transparent;
   }
 }
+
+
+/* ==========================================================================
+   Prometeo — Refugio cálido (inspirado en diarios de calma y hábitos suaves)
+   ========================================================================== */
+:root,
+html[data-theme="light"] {
+  --bg: #faf6ef;
+  --bg-elevated: #f3ece0;
+  --surface: #fffdf8;
+  --surface-2: #f1e9dc;
+  --text: #22262b;
+  --text-soft: #434952;
+  --muted: #5f666f;
+  --border: #e0d6c7;
+  --border-strong: #c8bba6;
+  --accent: #3d7a68;
+  --accent-2: #d97736;
+  --accent-soft: rgba(61, 122, 104, 0.12);
+  --on-accent: #ffffff;
+  --calm-lavender: #6e6099;
+}
+
+html[data-theme="dark"] {
+  --bg: #141b22;
+  --bg-elevated: #19222b;
+  --surface: #1c2530;
+  --surface-2: #24303e;
+  --text: #f3ede3;
+  --text-soft: #d5cfc4;
+  --muted: #a2adb8;
+  --border: #2c3846;
+  --border-strong: #3d4d60;
+  --accent: #6cc2a5;
+  --accent-2: #f09a56;
+  --accent-soft: rgba(108, 194, 165, 0.14);
+  --on-accent: #0f1b18;
+  --calm-lavender: #a99bd4;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent-2);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sanctuary-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 0.9rem;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+}
+
+.checkin-card {
+  width: 100%;
+  max-width: 600px;
+  margin: 1.2rem auto 0;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.checkin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.checkin-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+}
+
+.pause-streak {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mood-pill {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1.5px solid transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.mood-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.mood-pill.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mood-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mood-dot--calm    { background: #3d9a7b; }
+.mood-dot--tired   { background: #c58b3a; }
+.mood-dot--anxious { background: #d97736; }
+.mood-dot--heavy   { background: #7c6fa6; }
+.mood-dot--alone   { background: #5b82a6; }
+
+.breath-widget {
+  width: 100%;
+  max-width: 600px;
+  margin: 0.85rem auto 1.1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.breath-copy {
+  display: grid;
+  gap: 0.15rem;
+}
+.breath-copy strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.breath-copy span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.breath-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.breath-orb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  transition: transform 4s ease-in-out, background 0.6s ease;
+}
+.breath-orb.is-inhale { transform: scale(1.42); background: var(--accent); opacity: 0.55; }
+.breath-orb.is-hold   { transform: scale(1.42); background: var(--accent-2); border-color: var(--accent-2); opacity: 0.65; }
+.breath-orb.is-exhale { transform: scale(0.92); transition-duration: 6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-orb { transition: none; transform: none !important; }
+}
+
+.btn-breath {
+  cursor: pointer;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.btn-breath:hover { opacity: 0.92; }
+
+.composer-box {
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
