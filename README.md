@@ -392,6 +392,14 @@ An older version of this project hardcoded an API key directly inside `js/funcio
 
 This version contains no keys in the repository. `.env` is gitignored and the key is read strictly server-side from `process.env`.
 
+### Documentation & Technical Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Technical Help page:** <https://prometeo-aid.vercel.app/soporte> *(mental-health crisis hotlines remain strictly at `/ayuda`)*
+- **Technical Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/prometeo/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ### License
 
 Code: **CC0 1.0 Universal**. See [`LICENSE`](LICENSE).
@@ -787,6 +795,14 @@ Así se prueba el flujo completo sin gastar tokens ni usar la clave real.
 La versión anterior de este proyecto tenía una clave de API escrita directamente en `js/funciones.js` y en el historial de Git. **Si esa clave fue real, revócala ahora** en <https://platform.openai.com/api-keys> y genera una nueva. Borrarla del código no basta: cualquiera puede leerla en el historial.
 
 Esta versión no contiene claves en el repositorio. `.env` está ignorado y la clave solo se lee en el servidor desde `process.env`.
+
+### Documentación y Ayuda técnica
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda técnica:** <https://prometeo-aid.vercel.app/soporte> *(las líneas de ayuda emocional siguen exclusivamente en `/ayuda`)*
+- **Contacto técnico (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/prometeo/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
 
 ### Licencia
 

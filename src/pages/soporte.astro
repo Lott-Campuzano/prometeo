@@ -1,0 +1,137 @@
+---
+/**
+ * Página de ayuda técnica y solución de problemas.
+ * IMPORTANTE: /ayuda se reserva estrictamente para líneas de emergencia y apoyo psicológico.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const issues = [
+  {
+    q: 'La conversación se borró sola después de un rato',
+    a: 'Es un comportamiento intencional de privacidad: Prometeo borra la sesión de memoria tras 20 minutos de inactividad (CHAT.inactivityMs en src/config.js) para no dejar rastro en tu equipo.',
+  },
+  {
+    q: 'Las respuestas del chat fallan en local o en Vercel',
+    a: 'Comprueba que las variables de entorno del proveedor estén configuradas correctamente en .env (local) o en Vercel → Project Settings → Environment Variables, y vuelve a desplegar tras modificarlas.',
+  },
+  {
+    q: 'El tema claro / oscuro no se recuerda al recargar',
+    a: 'Puede ocurrir en navegación privada o si el navegador bloquea localStorage. El selector de la cabecera sigue funcionando durante la sesión actual.',
+  },
+  {
+    q: 'Un número en /ayuda cambió o está desactualizado',
+    a: 'Abre un Issue en GitHub o escribe al correo oficial indicando el país, el nuevo número y el enlace oficial verificable para actualizar src/data/crisis-lines.json.',
+  },
+  {
+    q: 'npm run build falla tras editar archivos',
+    a: 'Verifica que src/data/crisis-lines.json sea JSON válido, que estés usando Node 20+ y revisa la primera línea de error que muestra Astro en la terminal.',
+  },
+  {
+    q: '¿Por qué Prometeo se despliega en Vercel y no en GitHub Pages?',
+    a: 'Porque los endpoints serverless de conversación requieren ejecución del lado del servidor y variables de entorno privadas en Vercel.',
+  },
+];
+---
+
+<BaseLayout
+  title="Ayuda técnica y documentación"
+  description="Getting Started, solución de problemas técnicos y canales oficiales de contacto de Prometeo. Para emergencias visita /ayuda."
+  current="soporte"
+  mainClass="help-main"
+>
+  <section class="page-hero wrap" aria-labelledby="soporte-title">
+    <div>
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Autoservicio técnico
+      </p>
+      <h1 id="soporte-title" class="page-title">Ayuda técnica y solución de problemas</h1>
+      <p class="lede">
+        Guía de instalación, configuración, privacidad y errores frecuentes de Prometeo como proyecto web open source.
+      </p>
+
+      <div class="page-actions">
+        <a class="btn btn-primary" href="/ayuda">
+          <Icon name="help" size={17} />
+          Ir a líneas de ayuda
+        </a>
+        <a
+          class="btn btn-soft"
+          href="https://github.com/Lott-Campuzano/prometeo/blob/main/docs/DOCUMENTACION.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Manual completo
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+
+    <aside class="emergency-callout">
+      <p class="emergency-callout-title">
+        <Icon name="phone" size={17} />
+        ¿Necesitas apoyo emocional?
+      </p>
+      <p>
+        Esta página es <strong>solo soporte técnico del software</strong>. Si estás pasando por un momento difícil o una emergencia, ve a <a href="/ayuda"><strong>Líneas de ayuda (/ayuda)</strong></a> o llama a emergencias de tu país.
+      </p>
+    </aside>
+  </section>
+
+  <section class="wrap help-content" style="display:grid;gap:2.5rem;padding-bottom:4rem;">
+    <article id="primeros-pasos" class="sources">
+      <h2 class="sources-title">Primeros pasos (Getting Started)</h2>
+      <p>Requiere Node.js 20+ y npm. Nunca subas archivos <code>.env</code> ni claves al repositorio.</p>
+      <pre style="overflow-x:auto;padding:1rem 1.2rem;border-radius:14px;background:rgba(15,23,42,0.92);color:#e2e8f0;font-size:0.86rem;"><code>git clone https://github.com/Lott-Campuzano/prometeo.git
+cd prometeo
+npm install
+npm run dev</code></pre>
+    </article>
+
+    <article id="problemas" class="sources">
+      <h2 class="sources-title">Problemas comunes y soluciones</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin:0.85rem 0 1.1rem;">
+        <label for="help-filter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Filtrar problemas técnicos</label>
+        <input
+          id="help-filter"
+          type="search"
+          placeholder="Filtrar: privacidad, Vercel, tema, JSON, build, líneas…"
+          autocomplete="off"
+          style="flex:1 1 240px;min-width:0;padding:0.65rem 0.9rem;border-radius:12px;border:1px solid var(--border,rgba(148,163,184,0.4));background:var(--surface,transparent);color:inherit;font:inherit;"
+        />
+        <button id="help-clear" type="button" class="btn btn-soft">Limpiar</button>
+        <p id="help-count" aria-live="polite" style="margin:0;font-size:0.88rem;opacity:0.8;">{issues.length} soluciones disponibles</p>
+      </div>
+
+      <div style="display:grid;gap:0.75rem;">
+        {issues.map((item, idx) => (
+          <details data-help-item open={idx === 0} style="border:1px solid var(--border,rgba(148,163,184,0.35));border-radius:14px;padding:0.9rem 1.1rem;">
+            <summary style="cursor:pointer;font-weight:600;">{item.q}</summary>
+            <p style="margin:0.65rem 0 0;opacity:0.88;">{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <p id="help-empty" hidden style="margin-top:0.85rem;opacity:0.8;">No hay coincidencias con ese filtro. Prueba otra palabra clave o abre un Issue en GitHub.</p>
+    </article>
+
+    <article id="contacto" class="sources">
+      <h2 class="sources-title">Contacto técnico oficial</h2>
+      <p>Los únicos medios de contacto para soporte técnico de Prometeo son GitHub Issues y correo electrónico.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1rem;">
+        <div style="border:1px solid var(--border,rgba(148,163,184,0.35));border-radius:14px;padding:1.25rem;display:grid;gap:0.7rem;align-content:start;">
+          <h3 style="margin:0;font-size:1.1rem;">Abrir un Issue en GitHub</h3>
+          <p style="margin:0;opacity:0.85;">Para bugs técnicos, mejoras o correcciones verificadas a <code>crisis-lines.json</code>.</p>
+          <a class="btn btn-primary" style="width:fit-content;" href="https://github.com/Lott-Campuzano/prometeo/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+        </div>
+        <div style="border:1px solid var(--border,rgba(148,163,184,0.35));border-radius:14px;padding:1.25rem;display:grid;gap:0.7rem;align-content:start;">
+          <h3 style="margin:0;font-size:1.1rem;">Escribir por correo</h3>
+          <p style="margin:0;opacity:0.85;">Para consultas técnicas privadas. No envíes claves API ni datos sensibles.</p>
+          <a class="btn btn-soft" style="width:fit-content;" href="mailto:lott-campuzano@proton.me?subject=%5Bprometeo%5D%20Soporte%20t%C3%A9cnico">lott-campuzano@proton.me</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script defer src="/help-filter.js"></script>
+</BaseLayout>
